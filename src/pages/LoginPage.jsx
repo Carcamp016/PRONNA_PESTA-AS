@@ -1,5 +1,5 @@
-import pronnaLogo from "./assets/p_svg_cut.svg";
-import GobLogo from "./assets/logoGobColima.svg";
+import pronnaLogo from "../assets/p_svg_cut.svg";
+import GobLogo from "../assets/logoGobColima.svg";
 import React, { useState } from "react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { useNavigate } from "react-router-dom";
@@ -10,20 +10,21 @@ function LoginPage() {
   const { executeRecaptcha } = useGoogleReCaptcha();
   const navigate = useNavigate();
 
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Ejecutar reCAPTCHA v3
-    const token = await executeRecaptcha("login");
+    // Ejecutar reCAPTCHA v3 (descomenta en producción)
+    // const token = await executeRecaptcha("login");
+    // console.log("Token:", token);
 
+    // Demo: simular validación
+    const token = "demo_token";
     console.log("Token:", token);
 
-    // Simular validación de login SIN backend
     if (email === "admin@demo.com" && password === "1234") {
-      navigate("/dashboard"); // Redirección
+      navigate("/reportes");
     } else {
-      alert("Credenciales incorrectas (demo)");
+      alert("Credenciales incorrectas");
     }
   };
 
