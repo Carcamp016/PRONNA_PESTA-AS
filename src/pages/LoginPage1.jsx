@@ -12,7 +12,6 @@ function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     // Ejecutar reCAPTCHA v3 (descomenta en producción)
     // const token = await executeRecaptcha("login");
     // console.log("Token:", token);
@@ -30,7 +29,7 @@ function LoginPage() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Lado izquierdo - Branding */}
+      {}
       <div className="hidden lg:flex lg:w-3/8 bg-gradient-to-br from-[#356467] to-[#2a4d50] items-center justify-center p-12">
         <div className="text-white text-center max-w-md">
           <img
@@ -45,7 +44,7 @@ function LoginPage() {
         </div>
       </div>
 
-      {/* Lado derecho - Formulario */}
+      {}
       <div className="w-full lg:w-5/8 flex items-center justify-center p-8 bg-gray-50">
         <div className="w-full max-w-md">
           <div className="mb-8 lg:hidden text-center">
@@ -103,8 +102,7 @@ function LoginPage() {
                   href="#"
                   className="text-[#356467] hover:underline font-medium"
                 >
-                  ¿Olvidaste tu contraseña?
-                </a>
+                  Olvidé mi contraseña                </a>
               </div>
 
               <button

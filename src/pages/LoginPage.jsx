@@ -12,7 +12,6 @@ function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     // Ejecutar reCAPTCHA v3 (descomenta en producción)
     // const token = await executeRecaptcha("login");
     // console.log("Token:", token);

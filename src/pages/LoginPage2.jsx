@@ -12,7 +12,6 @@ function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     // Ejecutar reCAPTCHA v3 (descomenta en producción)
     // const token = await executeRecaptcha("login");
     // console.log("Token:", token);
@@ -30,16 +29,16 @@ function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#356467] via-[#4a7c7f] to-[#254345] relative overflow-hidden">
-      {/* Círculos decorativos animados */}
+      {}
       <div className="absolute top-20 left-20 w-72 h-72 bg-white/10 rounded-full blur-3xl animate-pulse"></div>
       <div className="absolute bottom-20 right-20 w-96 h-96 bg-[#B69664]/20 rounded-full blur-3xl animate-pulse"></div>
 
-      {/* Card con efecto glassmorphism */}
+      {}
       <div className="relative w-full max-w-md">
         <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-white/10 rounded-3xl blur-xl"></div>
 
         <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
-          {/* Logo */}
+          {}
           <div className="flex justify-center mb-4">
             <img src={pronnaLogo} alt="PRONNA Logo" className="w-25 h-25" />
           </div>
@@ -51,7 +50,7 @@ function LoginPage() {
             Procuraduría de Protección de Niñas, Niños y Adolescentes
           </p>
 
-          {/* Formulario */}
+          {}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <input
@@ -81,7 +80,7 @@ function LoginPage() {
                 Recordarme
               </label>
               <a href="#" className="text-white/80 hover:text-white transition">
-                ¿Olvidaste tu contraseña?
+                Olvidé mi contraseña
               </a>
             </div>
 
@@ -93,7 +92,7 @@ function LoginPage() {
             </button>
           </form>
 
-          {/* Footer */}
+          {}
           <div className="mt-8 pt-6 border-t border-white/10 flex justify-center">
             <img
               src={GobLogo}

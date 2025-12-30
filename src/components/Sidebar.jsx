@@ -1,115 +1,88 @@
 import React, { useState } from "react";
-import {
-  FaBars,
-  FaChartBar,
-  FaFolderOpen,
-  FaUsers,
-  FaSignOutAlt,
-} from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { FaBars, FaChartBar, FaFolderOpen, FaUsers, FaSignOutAlt, FaTimes } from "react-icons/fa";
+import { useNavigate, NavLink } from "react-router-dom";
+import pronnaLogo from "../assets/p_svg_cut.svg";
 
-export default function Sidebar({ onToggle }) {
-  const [isOpen, setIsOpen] = useState(true);
+export default function Sidebar() {
+  const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
 
-  const toggleSidebar = () => {
-    const newValue = !isOpen;
-    setIsOpen(newValue);
-    onToggle(newValue);
-  };
-
-  const goTo = (path) => navigate(path);
-
-  const logOut = () => navigate("/");
+  const toggleSidebar = () => setIsOpen(!isOpen);
 
   return (
-    <div
-      className={`
-        fixed left-0 top-0 h-screen bg-slate-900 text-white flex flex-col
-        transition-all duration-300 overflow-hidden z-[1000]
-        ${isOpen ? "w-64" : "w-16"}
-      `}
-    >
-      {/* 🔹 Sección superior */}
-      <div className="flex flex-col items-start p-4">
-        <button
-          onClick={toggleSidebar}
-          className={`
-            text-xl mb-4 transition-all duration-300 hover:text-blue-400
-            ${isOpen ? "rotate-90" : ""}
-          `}
-        >
-          <FaBars />
-        </button>
-
-        {isOpen && (
-          <div className="text-sm border-b border-white/20 pb-3 w-full">
-            <p>
-              <strong>Usuario:</strong> Admin
-            </p>
-            <p>
-              <strong>Rol:</strong> Supervisor
-            </p>
-            <p>
-              <strong>Área:</strong> Control
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* 🔹 Opciones del menú */}
-      <ul className="flex-1">
-        <SidebarItem
-          icon={<FaChartBar />}
-          label="Reportes"
-          isOpen={isOpen}
-          onClick={() => goTo("/reportes")}
-        />
-
-        <SidebarItem
-          icon={<FaFolderOpen />}
-          label="Expedientes"
-          isOpen={isOpen}
-          onClick={() => goTo("/expedientes")}
-        />
-
-        <SidebarItem
-          icon={<FaUsers />}
-          label="Padrón"
-          isOpen={isOpen}
-          onClick={() => goTo("/padron")}
-        />
-      </ul>
-
-      {/* 🔹 Cerrar sesión */}
+    <>
+      {}
       <button
-        onClick={logOut}
-        className="
-          mt-auto px-4 py-4 border-t border-white/20 flex items-center gap-3 
-          text-red-300 hover:bg-white/10 transition w-full text-left
-        "
+        onClick={toggleSidebar}
+        className="md:hidden fixed top-4 left-4 z-[1100] bg-slate-900 text-white p-3 rounded-full shadow-lg border border-white/20"
       >
-        <FaSignOutAlt />
-        {isOpen && <span>Cerrar sesión</span>}
+        {isOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
       </button>
-    </div>
+
+      {}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[1000] md:hidden"
+          onClick={toggleSidebar}
+        />
+      )}
+
+      {}
+      <div
+        className={`
+    fixed z-[1050] transition-all duration-300 bg-slate-900
+    /* Móvil: Se oculta a la izquierda */
+    ${isOpen ? "translate-x-0" : "-translate-x-full"} 
+    
+    /* Escritorio (md): Siempre visible, sin traslación, ancho fijo */
+    md:translate-x-0 md:left-0 md:w-64 md:h-screen md:block
+  `}
+      >
+        {}
+        <div className="p-6 border-b border-white/10">
+          <div className="flex flex-col items-center gap-2">
+            <img src={pronnaLogo} alt="Logo" className="w-14 h-14" />
+            <h2 className="text-slate-200 font-bold tracking-tighter text-xl">PRONNA</h2>
+          </div>
+          <p className="text-slate-400 text-xs">Usuario: Admin</p>
+          <p className="text-slate-400 text-xs">Rol: Admin</p>
+          <p className="text-slate-400 text-xs">Área: Admin</p>
+        </div>
+
+        {}
+        <nav className="p-4 space-y-2">
+          <SidebarItem to="/reportes" icon={<FaChartBar />} label="Reportes" closeMenu={() => setIsOpen(false)} />
+          <SidebarItem to="/expedientes" icon={<FaFolderOpen />} label="Expedientes" closeMenu={() => setIsOpen(false)} />
+          <SidebarItem to="/padron" icon={<FaUsers />} label="Padrón" closeMenu={() => setIsOpen(false)} />
+        </nav>
+
+        {}
+        <div className="mt-auto p-4 border-t border-white/10">
+          <button
+            onClick={() => navigate("/")}
+            className="w-full flex items-center gap-3 p-3 text-red-400 hover:bg-red-500/10 rounded-xl transition-colors"
+          >
+            <FaSignOutAlt />
+            <span className="font-medium">Cerrar sesión</span>
+          </button>
+        </div>
+      </div>
+    </>
   );
 }
 
-// 🔹 Item del menú como botón accesible
-function SidebarItem({ icon, label, isOpen, onClick }) {
+function SidebarItem({ to, icon, label, closeMenu }) {
   return (
-    <li>
-      <button
-        onClick={onClick}
-        className="
-          flex items-center gap-3 px-4 py-3 text-slate-300 cursor-pointer
-          hover:bg-white/10 transition w-full text-left
-        "
-      >
-        <span className="text-lg">{icon}</span>
-        {isOpen && <span>{label}</span>}
-      </button>
-    </li>
+    <NavLink
+      to={to}
+      onClick={closeMenu}
+      className={({ isActive }) => `
+        flex items-center gap-4 px-4 py-3 rounded-xl transition-all
+        ${isActive ? "bg-blue-600 text-white" : "text-slate-400 hover:bg-white/5"}
+      `}
+    >
+      <span className="text-lg">{icon}</span>
+      <span className="font-medium">{label}</span>
+    </NavLink>
   );
 }
