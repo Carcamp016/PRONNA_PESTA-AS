@@ -6,9 +6,15 @@ import * as secciones from "../reportes/secciones";
 export default function ReporteWizard() {
     const [activeTab, setActiveTab] = useState(1);
     const [formData, setFormData] = useState({
-        menores: [],
-        agresores: [],
-        domicilio: [],
+        menores: [{
+            curp: '', primerApellido: '', segundoApellido: '', nombres: '', edad: '', sexo: ''
+        }],
+        agresores: [{
+            curp: '', primerApellido: '', segundoApellido: '', nombres: '', edad: '', sexo: '', ocupacion: ''
+        }],
+        domicilio: {
+            municipio: '', localidad: '', colonia: '', calle: '', numExt: '', numInt: '', cp: ''
+        },
         caracteristicasGenerales: [],
         tipoMaltrato: [],
         personaQueReporta: [],
@@ -71,7 +77,18 @@ export default function ReporteWizard() {
     return (
         <>
             <Header title="Reportes" subtitle="Agregar nuevo reporte" />
+            <div className="mb-6 px-2">
+                <label className="block text-sm font-medium text-slate-700 mb-1">*Tipo de reporte</label>
+                <select
+                    className="w-full md:w-1/3 p-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-100"
+                    onChange={(e) => setFormData({ ...formData, tipoReporte: e.target.value })}
+                >
+                    <option value="maltrato">Por Maltrato</option>
+                    <option value="otro">Otro tipo...</option>
+                </select>
+            </div>
             <div className="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+
                 <div className="flex overflow-x-auto bg-slate-100 border-b border-slate-200 no-scrollbar">
                     {tabs.map((tab) => (
                         <button

@@ -97,7 +97,7 @@ const SeccionMenor = forwardRef(({ data, setData }, ref) => {
         <button
           type="button"
           onClick={handleAddMenor}
-          className="bg-blue-600 hover:bg-blue-700 text-white text-sm px-3 py-1.5 rounded-lg flex items-center gap-2 transition-all shadow-sm"
+          className="bg-slate-700 hover:bg-slate-800 text-white text-sm px-3 py-1.5 rounded-lg flex items-center gap-2 transition-all shadow-sm"
         >
           <FaPlus size={12} /> Agregar otro menor
         </button>
@@ -107,7 +107,7 @@ const SeccionMenor = forwardRef(({ data, setData }, ref) => {
         {menores.map((menor, index) => (
           <div key={index} className="mb-4 bg-slate-50 p-3 rounded-xl border border-slate-200 relative group">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
                 <FaUser size={10} /> Menor #{index + 1}
               </span>
               {menores.length > 1 && (
@@ -122,58 +122,59 @@ const SeccionMenor = forwardRef(({ data, setData }, ref) => {
 
             <div className="grid grid-cols-12 gap-2">
               <div className="col-span-12 md:col-span-3">
+                <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">CURP *</label>
                 <input
                   name="curp"
                   value={menor.curp}
                   onChange={(e) => handleChangeMenor(index, e)}
-                  placeholder="CURP *"
                   className={`w-full p-2 text-xs border rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors[`menor_${index}_curp`] ? 'border-red-500 bg-red-50' : 'border-slate-300'}`}
                 />
                 {errors[`menor_${index}_curp`] && <span className="text-[10px] text-red-500 block leading-tight">{errors[`menor_${index}_curp`]}</span>}
               </div>
 
               <div className="col-span-6 md:col-span-2">
+                <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">1er Apellido *</label>
                 <input
                   name="primerApellido"
                   value={menor.primerApellido}
                   onChange={(e) => handleChangeMenor(index, e)}
-                  placeholder="1er Apellido *"
                   className={`w-full p-2 text-xs border rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors[`menor_${index}_primerApellido`] ? 'border-red-500' : 'border-slate-300'}`}
                 />
               </div>
 
               <div className="col-span-6 md:col-span-2">
+                <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">2do Apellido</label>
                 <input
                   name="segundoApellido"
                   value={menor.segundoApellido}
                   onChange={(e) => handleChangeMenor(index, e)}
-                  placeholder="2do Apellido"
                   className="w-full p-2 text-xs border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-100"
                 />
               </div>
 
               <div className="col-span-12 md:col-span-3">
+                <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">Nombre(s) *</label>
                 <input
                   name="nombres"
                   value={menor.nombres}
                   onChange={(e) => handleChangeMenor(index, e)}
-                  placeholder="Nombre(s) *"
                   className={`w-full p-2 text-xs border rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors[`menor_${index}_nombres`] ? 'border-red-500' : 'border-slate-300'}`}
                 />
               </div>
 
               <div className="col-span-6 md:col-span-1">
+                <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">Edad *</label>
                 <input
                   name="edad"
                   type="number"
                   value={menor.edad}
                   onChange={(e) => handleChangeMenor(index, e)}
-                  placeholder="Edad"
                   className={`w-full p-2 text-xs border rounded-lg outline-none focus:ring-2 focus:ring-blue-100 text-center ${errors[`menor_${index}_edad`] ? 'border-red-500' : 'border-slate-300'}`}
                 />
               </div>
 
               <div className="col-span-6 md:col-span-1">
+                <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">Sexo *</label>
                 <select
                   name="sexo"
                   value={menor.sexo}
@@ -193,68 +194,101 @@ const SeccionMenor = forwardRef(({ data, setData }, ref) => {
 
       <h3 className="text-md font-bold text-slate-700 mb-3 border-b border-slate-100 pb-1">Domicilio de los hechos / residencia</h3>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-2">
-        <input
-          name="calle"
-          value={domicilio.calle}
-          onChange={handleChangeDomicilio}
-          placeholder="Calle *"
-          className={`col-span-2 w-full p-2 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.calle ? 'border-red-500 bg-red-50' : 'border-slate-300'
-            }`}
-        />
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="md:col-span-2">
+            <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">
+              Calle *
+            </label>
+            <input
+              name="calle"
+              value={domicilio.calle}
+              onChange={handleChangeDomicilio}
+              className={`w-full p-2 text-sm border rounded-lg outline-none focus:ring-2 focus:ring-blue-100 uppercase ${errors.calle ? 'border-red-500 bg-red-50' : 'border-slate-300'
+                }`}
+            />
+            {errors.calle && <span className="text-[10px] text-red-500">{errors.calle}</span>}
+          </div>
 
-        <div className="flex gap-2">
-          <input
-            name="numExt"
-            value={domicilio.numExt}
-            onChange={handleChangeDomicilio}
-            placeholder="No. Ext *"
-            className={`w-1/3 p-2 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.numExt ? 'border-red-500 bg-red-50' : 'border-slate-300'
-              }`}
-          />
-          <input
-            name="numInt"
-            value={domicilio.numInt}
-            onChange={handleChangeDomicilio}
-            placeholder="No. Int"
-            className={`w-1/3 p-2 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-100 `}
-          />
-          <input
-            name="cp"
-            value={domicilio.cp}
-            onChange={handleChangeDomicilio}
-            placeholder="C.P. *"
-            className={`w-1/3 p-2 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.cp ? 'border-red-500 bg-red-50' : 'border-slate-300'
-              }`}
-          />
+          <div>
+            <div className="flex gap-2">
+              <div className="w-1/3">
+                <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">
+                  Núm Ext *
+                </label>
+                <input
+                  name="numExt"
+                  value={domicilio.numExt}
+                  onChange={handleChangeDomicilio}
+                  className={`w-full p-2 text-sm border rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.numExt ? 'border-red-500 bg-red-50' : 'border-slate-300'
+                    }`}
+                />
+              </div>
+              <div className="w-1/3">
+                <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">
+                  Núm Int
+                </label>
+                <input
+                  name="numInt"
+                  value={domicilio.numInt}
+                  onChange={handleChangeDomicilio}
+                  className="w-full p-2 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-100"
+                />
+              </div>
+              <div className="w-1/3">
+                <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">
+                  C.P. *
+                </label>
+                <input
+                  name="cp"
+                  value={domicilio.cp}
+                  onChange={handleChangeDomicilio}
+                  className={`w-full p-2 text-sm border rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.cp ? 'border-red-500 bg-red-50' : 'border-slate-300'
+                    }`}
+                />
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <input
-          name="colonia"
-          value={domicilio.colonia}
-          onChange={handleChangeDomicilio}
-          placeholder="Colonia *"
-          className={`w-full p-2 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.colonia ? 'border-red-500 bg-red-50' : 'border-slate-300'
-            }`}
-        />
-        <input
-          name="municipio"
-          value={domicilio.municipio}
-          onChange={handleChangeDomicilio}
-          placeholder="Municipio *"
-          className={`w-full p-2 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.municipio ? 'border-red-500 bg-red-50' : 'border-slate-300'
-            }`}
-        />
-        <input
-          name="localidad"
-          value={domicilio.localidad}
-          onChange={handleChangeDomicilio}
-          placeholder="Localidad *"
-          className={`w-full p-2 text-sm border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.localidad ? 'border-red-500 bg-red-50' : 'border-slate-300'
-            }`}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">
+              Municipio *
+            </label>
+            <input
+              name="municipio"
+              value={domicilio.municipio}
+              onChange={handleChangeDomicilio}
+              className={`w-full p-2 text-sm border rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.municipio ? 'border-red-500 bg-red-50' : 'border-slate-300'
+                }`}
+            />
+          </div>
+          <div>
+            <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">
+              Localidad *
+            </label>
+            <input
+              name="localidad"
+              value={domicilio.localidad}
+              onChange={handleChangeDomicilio}
+              className={`w-full p-2 text-sm border rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.localidad ? 'border-red-500 bg-red-50' : 'border-slate-300'
+                }`}
+            />
+          </div>
+          <div>
+            <label className="block text-[10px] font-bold text-slate-600 mb-1 uppercase">
+              Colonia *
+            </label>
+            <input
+              name="colonia"
+              value={domicilio.colonia}
+              onChange={handleChangeDomicilio}
+              className={`w-full p-2 text-sm border rounded-lg outline-none focus:ring-2 focus:ring-blue-100 ${errors.colonia ? 'border-red-500 bg-red-50' : 'border-slate-300'
+                }`}
+            />
+          </div>
+        </div>
       </div>
     </div>
   );
