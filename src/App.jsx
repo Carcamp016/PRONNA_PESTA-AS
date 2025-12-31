@@ -30,6 +30,15 @@ function App() {
         }
       />
 
+      <Route
+        path="/reportes/editar/:id"
+        element={
+          <MainLayout>
+            <ReporteWizard />
+          </MainLayout>
+        }
+      />
+
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
