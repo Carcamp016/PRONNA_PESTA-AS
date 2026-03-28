@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { useNavigate } from "react-router-dom";
 
+
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -20,7 +21,7 @@ function LoginPage() {
     const token = "demo_token";
     console.log("Token:", token);
 
-    if (email === "admin@demo.com" && password === "1234") {
+    if (email === "e@d" && password === "1234") {
       navigate("/reportes");
     } else {
       alert("Credenciales incorrectas");

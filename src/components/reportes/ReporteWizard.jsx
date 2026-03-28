@@ -40,7 +40,7 @@ export default function ReporteWizard() {
         3: secciones.SeccionCaracGrales,
         4: secciones.SeccionTipoMaltrato,
         5: secciones.SeccionPersonaReporta,
-        6: secciones.SeccionProcedencia,
+        6: secciones.SeccionProcedenciaReporte,
         7: secciones.SeccionViaRecepcion,
         8: secciones.SeccionObservaciones,
         9: secciones.SeccionPersonalInvestiga,
